@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it using these metadata."
+title: "Ballistic Spin Transport Without Dipolar Order in the Square-Lattice Spin-1 Quantum Nematic (Lean 4 Formalization)"
+type: software
+authors:
+  - family-names: Misaki
+    given-names: Kou
+    orcid: "https://orcid.org/0009-0002-7439-7066"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - spin one
+  - quantum nematic order
+  - square lattice
+  - reflection positivity
+  - thermodynamic limit
+  - Drude weight
+  - random loops

@@ -1,0 +1,8 @@
+PalomarSubmission e6254aed82dfc3bace3b4a7109c2c29a1cca56e8 PyYAML 6.0.2
+v0.4 source-based substantive-development {'arxiv': ['math-ph', 'cond-mat.stat-mech'], 'msc2020': ['82B10', '82B20', '82B26']}
+18 targets and 3 axioms
+LICENSE cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+Lean leanprover/lean4:v4.36.0
+1048 Lean modules (module_required=True, max_lines=10000, issues=0). Challenge: 668 lines, 29787 bytes.
+ORCID live validation: valid (1 record: 0009-0002-7439-7066, checked_at=2026-12-26T21:51:28Z)
+Static checks passed.

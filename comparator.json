@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Nematic.model_faithfulness",
+    "Nematic.nonvacuity",
+    "Nematic.periodic",
+    "Nematic.bragg_intensity",
+    "Nematic.optical_formula",
+    "Nematic.transport",
+    "Nematic.pair_transport",
+    "Nematic.spin_decay",
+    "Nematic.directional_decay",
+    "Nematic.loop_identities",
+    "Nematic.order_half",
+    "Nematic.order_terminal",
+    "Nematic.component_intensity",
+    "Nematic.broad_order",
+    "Nematic.refined_order",
+    "Nematic.observable_bounds",
+    "Nematic.slice_tail",
+    "Nematic.large_slice"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

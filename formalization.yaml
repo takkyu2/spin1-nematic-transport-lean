@@ -1,0 +1,407 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Ballistic Spin Transport Without Dipolar Order in the Square-Lattice Spin-1 Quantum Nematic",
+    "description": "Consider the isotropic nearest-neighbor spin-1 bilinear–biquadratic model H = ∑_{⟨x,y⟩} [J Sₓ·Sᵧ − K (Sₓ·Sᵧ)²] on the two-dimensional square lattice ℤ², counting each undirected bond once, with K > 0 and ratio j = J/K ∈ [−1/2, 0). Every infinite-volume theorem applies simultaneously to every local limit of finite even-torus ground states (Bulk) and every translation-invariant energy-density minimizer (Minimizes), without assuming uniqueness, spectral gap, or spin-rotation invariance. Writing Q^{ab} = Sᵃ Sᵇ + Sᵇ Sᵃ − (4/3) δ_{ab} I, the tensor Bragg weight b_tensor is proved to equal both the infimum over nonempty finite windows and the square-window limit of |W_L|⁻² ∑_{x,y ∈ W_L} ∑_{a,b} Re ω(Qₓ^{ab} Qᵧ^{ab}) (counting all nine ordered component pairs with no one-point subtraction), and b_A = b_tensor / 20 coincides in spin-rotation-invariant states with the single-component intensity of any real symmetric traceless matrix A with tr(A²) = 1 (component_intensity). Adapting the microscopic model, compactness, reflection-positivity, and uniaxial-order framework from the companion formalization spin1-nematic-lean (Zenodo 10.5281/zenodo.25564888, which certified b_tensor ≥ 1/250 on −1/2 ≤ j ≤ −979/2000 and qualitative dipole vanishing), this formalization proves four unified pillars across eighteen comparison targets: (1) Coupling-dependent quadrupolar long-range order across the closed interval −1/2 ≤ j ≤ −3/8 with s = 1 − 4(1 + 2j) ∈ [0, 1]: b_tensor ≥ W(s) = 1/80 + s/4 + (7/36) s² ≥ 1/250 + (4/25)(s + s²) (refined_order, broad_order), together with independent endpoint bounds b_tensor ≥ 457/1000 at j = −1/2 (order_half) and b_tensor ≥ 631/50000 at j = −3/8 (order_terminal), proved by canceling a shared list of 2,914 stationary local commutators between the two endpoints without assuming monotonicity in j. (2) Unconditional ballistic spin transport in units of K: at positive imaginary frequency ν > 0, exhausting the local excitation domain D ↑ ℤ², sending the square window L → ∞, taking q ↓ 0, and finally ν ↓ 0 yields a well-defined optical response independent of finite spectral resolutions, agreeing with the uniform-current Kubo formula and admitting a Herglotz representation D_e(a)/K + ∫ ν²/(ν² + E²) dμ_opt(E) (optical_formula). For every representing law μ of the spatially averaged one-site matrix R = (1 − p) I/3 + p n nᵀ (0 ≤ p ≤ 1, ‖n‖ = 1), we prove b_tensor = (8/3) ∫ p² dμ, D_e(a)/K ≥ 2 ∫ p² |a × n|² dμ, spin-trace bound ∑ᵢ D_e(eᵢ)/K ≥ 30 b_A, isotropic directional bound D_e(a)/K ≥ 10 b_A (transport; ≥ 1/160 across −1/2 ≤ j ≤ −3/8 via observable_bounds), and a rotation-free pair quota (D_e(a) + D_f(b))/K ≥ 15 b_A (1 − |a·b|) for arbitrary unit spin directions a, b and independent unit spatial directions e, f (pair_transport). (3) Quantitative inverse-distance decay of real-space spin-dipole correlations for all r = ‖x‖_∞ ≥ 2 without assuming spin-rotation invariance: |ω(S₀·Sₓ)| ≤ 5500/r and |ω((a·S₀)(b·Sₓ))| ≤ 5500/r for all unit a, b ∈ ℝ³ (spin_decay, directional_decay). (4) Time-zero random-loop occupation identities and macroscopic-loop probabilities: taking β → ∞ on each fixed even periodic torus first and then passing to any locally converging subsequence yields lim E[∑_γ z_γ²] = 3 b_A = (2/5) ∫ p² dμ and lim E[∑_γ z_γ³] = (8/35) ∫ p³ dμ ≥ (8/35)(15 b_A / 2)^{3/2} (loop_identities), coupling the same state to optical transport via 10 x ≤ 3 D_e(a)/K (observable_bounds), and combining both moments in the same finite system gives an explicit joint tail bound (slice_tail) proving that throughout −1/2 ≤ j ≤ −3/8, on all sufficiently large even tori at sufficiently low temperature, the probability that a single loop covers at least 3% of all time-zero sites exceeds 1/60000 and the probability of covering at least 1/64 exceeds 1/25000 (large_slice). All eighteen comparison targets in the Nematic namespace are proved from first principles in Lean 4.36.0 using only Lean's three standard axioms and are locally verified on Linux by both Lean's default kernel and con-ron.",
+    "authors": [
+      {
+        "name": "Kou Misaki",
+        "github": "takkyu2",
+        "orcid": "0009-0002-7439-7066"
+      }
+    ],
+    "responsible_maintainers": [
+      "Kou Misaki"
+    ],
+    "license": "Apache-2.0"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "sources": [
+    {
+      "title": "Quantum Nematic Order in the Two-Dimensional Spin-One Bilinear–Biquadratic Model (Lean 4 Formalization)",
+      "authors": [
+        {
+          "name": "Kou Misaki",
+          "github": "takkyu2",
+          "orcid": "0009-0002-7439-7066"
+        }
+      ],
+      "type": "software",
+      "relationship": "adapts",
+      "id": "https://doi.org/10.5281/zenodo.25564888",
+      "location": "https://github.com/takkyu2/spin1-nematic-lean",
+      "note": "Companion Apache-2.0 Lean 4 formalization establishing model_faithfulness, nonvacuity, periodic, bragg_intensity, qualitative dipole vanishing, uniaxial remote selection on -1 < J/K < 0, and uniform quadrupolar order b_tensor >= 1/250 on -1/2 <= J/K <= -979/2000. Reused from that work are the microscopic model, compactness, symmetry, sign-positivity, and finite-torus reflection modules supporting the four foundational targets (model_faithfulness, nonvacuity, periodic, bragg_intensity). All fourteen new targets (optical_formula, transport, pair_transport, spin_decay, directional_decay, loop_identities, order_half, order_terminal, component_intensity, broad_order, refined_order, observable_bounds, slice_tail, large_slice) and all supporting proof architecture—local excitation compression, optical Kubo formula and Ward bounds, infinite-volume reflection positivity and 1/r dipole decay, random-loop moment identities and weighted 13-ray angular quadrature, joint second/third moment loop-size tail bounds, width-4 strip variational states, packed integer Gram and commutator certificates, and shared-commutator interpolation through J/K = -3/8—are original to this formalization."
+    },
+    {
+      "title": "Statistical-Mechanical Theory of Irreversible Processes. I. General Theory and Simple Applications to Magnetic and Conduction Problems",
+      "authors": [
+        {
+          "name": "Ryogo Kubo"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1143/JPSJ.12.570",
+      "location": "Journal of the Physical Society of Japan 12, 570–586 (1957)",
+      "note": "Foundational linear-response formulation of optical conductivity and current–current response functions. Here the imaginary-frequency Kubo formula and its Herglotz decomposition are proved directly from local excitation compressions in Nematic.optical_formula without assuming a spectral gap."
+    },
+    {
+      "title": "Phase Transitions in Quantum Spin Systems with Isotropic and Nonisotropic Interactions",
+      "authors": [
+        {
+          "name": "Freeman J. Dyson"
+        },
+        {
+          "name": "Elliott H. Lieb"
+        },
+        {
+          "name": "Barry Simon"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1007/BF01106729",
+      "location": "Journal of Statistical Physics 18, 335–383 (1978)",
+      "note": "Foundational reflection-positivity and infrared-bound framework for quantum lattice spin models. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Quadrupolar Order in Isotropic Heisenberg Models with Biquadratic Interaction",
+      "authors": [
+        {
+          "name": "Kenji Harada"
+        },
+        {
+          "name": "Naoki Kawashima"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.65.052403",
+      "location": "Physical Review B 65, 052403 (2002); arXiv:cond-mat/0109431",
+      "note": "Background quantum Monte Carlo study of quadrupolar order in the two-dimensional spin-1 bilinear–biquadratic model. No numerical value from this paper enters any Lean statement or estimate."
+    },
+    {
+      "title": "Random loop representations for quantum spin systems",
+      "authors": [
+        {
+          "name": "Daniel Ueltschi"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1063/1.4817865",
+      "location": "Journal of Mathematical Physics 54, 083301 (2013); arXiv:1301.0811",
+      "note": "Background reference for the random-loop representation of the spin-1 bilinear–biquadratic model and high-dimensional (d >= 5) quadrupolar order. Here all loop identities and macroscopic time-zero occupation bounds are proved directly in two dimensions from first principles."
+    },
+    {
+      "title": "Long-range order for the spin-1 Heisenberg model with a small antiferromagnetic interaction",
+      "authors": [
+        {
+          "name": "Benjamin Lees"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1063/1.4895758",
+      "location": "Journal of Mathematical Physics 55, 093303 (2014); arXiv:1406.1044",
+      "note": "Background context on reflection positivity and small antiferromagnetic perturbations of the biquadratic model. No theorem from this paper is assumed."
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/takkyu2/spin1-nematic-lean/tree/be435acf429c16851d1377316558a0437c537f36",
+      "relationship": "builds-on",
+      "note": "Upstream Apache-2.0 companion formalization (Zenodo Concept DOI https://doi.org/10.5281/zenodo.25564888). Reuses the local model, compactness, symmetry, sign-positivity, and finite-torus reflection modules for a self-contained build."
+    },
+    {
+      "id": "https://github.com/takkyu2/honeycomb-neel-lean",
+      "relationship": "adapts",
+      "note": "Companion Apache-2.0 formalization (Zenodo Concept DOI https://doi.org/10.5281/zenodo.25307449). Adapts spectral compactness and polynomial approximation modules (Nematic/KuboApproximation.lean, KuboAtom.lean, KuboCompactSpectra.lean, KuboMomentLimits.lean, KuboProducts.lean) from HoneycombLean.Ward and the positive block-matrix completion (Nematic/CompletionC.lean) from HoneycombLean.Reflection.Completion."
+    },
+    {
+      "id": "https://github.com/takkyu2/square-xy-bec-lean",
+      "relationship": "adapts",
+      "note": "Companion Apache-2.0 formalization (Palomar Registry PALOMAR-2026-12-19-000307). Finite torus character orthogonality in Nematic/Grid.lean follows the construction in square-xy-bec-lean."
+    }
+  ],
+  "classification": {
+    "arxiv": [
+      "math-ph",
+      "cond-mat.stat-mech"
+    ],
+    "msc2020": [
+      "82B10",
+      "82B20",
+      "82B26"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "tool_setup": "OpenAI Codex with Lean 4.36.0 and Mathlib v4.36.0. The agent designed and implemented the Lean proofs, certificate checkers, verification scripts, and documentation.",
+        "prompting_notes": "The author specified the spin-1 bilinear–biquadratic model and target theorems (coupling-dependent quadrupolar order through J/K = -3/8, optical spin Drude weight and pair quota, 1/r real-space dipole decay, and time-zero random-loop moments and macroscopic-loop probability bounds), analytical proof ingredients, and verification constraints (zero sorryAx in proofs, standard three axioms only, and dual-kernel comparison via Lean and con-ron)."
+      }
+    ]
+  },
+  "status": {
+    "scope": "All 18 comparison targets listed in comparator.json (in Solution.lean) and their complete 1,045-module proof closure (Solution.lean and 1,044 modules under Nematic/) are proved, with no proof module importing Challenge.lean. Each of the 18 independent theorem declarations in Challenge.lean contains one intentional sorry placeholder; these 18 placeholders are excluded from the proof sorry counts.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "Nematic.model_faithfulness",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Nematic.nonvacuity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Nematic.periodic",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Nematic.bragg_intensity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Nematic.optical_formula",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Nematic.transport",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Nematic.pair_transport",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Nematic.spin_decay",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Nematic.directional_decay",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Nematic.loop_identities",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Nematic.order_half",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Nematic.order_terminal",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Nematic.component_intensity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Nematic.broad_order",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Nematic.refined_order",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Nematic.observable_bounds",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Nematic.slice_tail",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Nematic.large_slice",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      }
+    ]
+  },
+  "fidelity": {
+    "divergences": "All energies, imaginary frequencies, and optical spin Drude weights are normalized in units of K > 0 (so drude s a e corresponds to D_e(a)/K). In optical_formula and transport, the optical response is defined in the explicit order: fix ν > 0, wave number p > 0, and square window L; exhaust the finite excitation domain D ↑ ℤ²; send L → ∞; send p ↓ 0; and finally send ν ↓ 0. No equality with a static boundary-twist helicity modulus is claimed. The tensor Bragg weight bragg ω is defined as the infimum over nonempty finite windows F of |F|⁻² ∑_{x,y ∈ F} ∑_{a,b} Re ω(Qₓ^{ab} Qᵧ^{ab}) (counting all nine ordered component pairs with no one-point subtraction) and proved equal to the square-window limit. Spin-rotation invariance (Isotropic) is stated via orthogonal 3×3 matrices Frame R (Rᵀ R = I); because matrix-unit transformation coefficients are quadratic in R, R and −R induce identical actions and Isotropic coincides with SO(3) invariance. The real-space dipole bounds spin_decay and directional_decay use the lattice supremum norm separation x = max(|x₁|, |x₂|) ≥ 2 (the internal scalar proof Nematic.Velocity.quantitative yields min(2, 5340/r) for all r ≥ 1). Loop identities take β → ∞ at each fixed even torus side length M + 3 first, then pass to any locally converging subsequence of the cooled ground-space traces; the macroscopic-loop probability bounds in observable_bounds, slice_tail, and large_slice hold for all sufficiently large even torus sizes M + 3 and sufficiently large β, where the required cooling threshold β₀ may depend on M. Explicit non-claims: positive-temperature quadrupolar order or macroscopic loops, quadrupolar order bounds above J/K = −3/8, static helicity-modulus equivalence, uniqueness of the ground state or order law μ, and a full limiting distribution for the ranked time-zero loop fractions."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "Verified locally on x86_64 Linux via scripts/verify.sh (a single clean 4-worker build of Challenge, Solution, and all 1,044 Nematic modules with axiom, interface, Green-table, and interpolation-margin audits; elapsed 1,771.1 s, peak PSS 15.45 GiB) and scripts/compare.sh (fresh leanexport environments checked by both con-ron --jobs=2 --verified [83,413 declarations, ~37 min 14 s] and Lean's default kernel; elapsed 8,400.38 s, peak PSS 8.85 GiB, exit status 0). These checks constitute a local self-assessment and do not constitute independent peer review or a hosted Palomar runner verdict. See docs/Verification.md for full protocols and logs."
+  },
+  "alignment": {
+    "targets": [
+      "Nematic.model_faithfulness",
+      "Nematic.nonvacuity",
+      "Nematic.periodic",
+      "Nematic.bragg_intensity",
+      "Nematic.optical_formula",
+      "Nematic.transport",
+      "Nematic.pair_transport",
+      "Nematic.spin_decay",
+      "Nematic.directional_decay",
+      "Nematic.loop_identities",
+      "Nematic.order_half",
+      "Nematic.order_terminal",
+      "Nematic.component_intensity",
+      "Nematic.broad_order",
+      "Nematic.refined_order",
+      "Nematic.observable_bounds",
+      "Nematic.slice_tail",
+      "Nematic.large_slice"
+    ]
+  }
+}

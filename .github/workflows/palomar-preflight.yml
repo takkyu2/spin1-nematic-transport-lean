@@ -1,0 +1,40 @@
+name: Palomar mechanical preflight
+
+# Predictive dry run of Palomar Registry's official mechanical verification
+# workflow. Note: full mechanical verification of this 1,048-module formalization
+# requires the 16-vCPU / 32-GiB Palomar submission runner (palomar-namespace-16x32-v1);
+# on GitHub-hosted ubuntu-24.04 (palomar-standard-v1), run mode=preflight to
+# validate metadata, licensing, source limits, and pinned dependencies.
+# The repository must be Public before running this workflow because
+# PalomarSubmission clones over credential-free HTTPS.
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: Exactly 12 lowercase alphanumeric characters identifying this preflight run
+        required: false
+        default: preflight001
+        type: string
+      mode:
+        description: "preflight (metadata and source checks) or full (complete mechanical verification)"
+        required: false
+        default: preflight
+        type: choice
+        options:
+          - preflight
+          - full
+
+permissions:
+  contents: read
+
+jobs:
+  palomar:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: ${{ inputs.request_id }}
+      mode: ${{ inputs.mode }}
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

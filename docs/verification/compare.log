@@ -1,0 +1,18 @@
+Start 2026-12-26T17:48:35Z ./scripts/compare.sh
+Fresh exports from the verified build in <project>/.lake/audit/exports.R5TqcPFY
+Exporting Challenge
+122012639 <project>/.lake/audit/exports.R5TqcPFY/Challenge.ndjson
+Exporting Solution
+1111221158 <project>/.lake/audit/exports.R5TqcPFY/Solution.ndjson
+Running con-ron kernel on solution
+con-ron: accepted 83413 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Status 0 elapsed 8400.38 s
+Sampled process tree maxima (KiB) {"Pss": 9276715, "Pss_Anon": 9182820, "VmRSS": 9539508}
+Largest observed per-process HWM (KiB) {"bash": 3348, "bwrap": 2012, "compare.sh": 296, "con-ron": 8370220, "lake": 1661184, "leanchecker": 6011696, "leanexport": 8675152}
+Observed leanexport from 1.95 to 5.85 s, duration 3.9 s, HWM 7299620 KiB
+Observed leanexport from 7.8 to 283.04 s, duration 275.24 s, HWM 8675152 KiB
+Observed con-ron from 413.76 to 2647.45 s, duration 2233.69 s, HWM 8370220 KiB
